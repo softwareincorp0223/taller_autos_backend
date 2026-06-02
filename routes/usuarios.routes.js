@@ -5,11 +5,12 @@ import {
   actualizarUsuario,
   eliminarUsuario,
 } from "../controllers/usuarios.controller.js";
+import validarDemoLimit from "../middleware/validarLimit.js";
 
 const router = Router();
 
 router.get("/", obtenerUsuarios);
-router.post("/", crearUsuario);
+router.post("/", validarDemoLimit("usuarios"), crearUsuario);
 router.put("/:id", actualizarUsuario);
 router.delete("/:id", eliminarUsuario);
 

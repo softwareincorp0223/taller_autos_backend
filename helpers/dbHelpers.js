@@ -6,6 +6,7 @@ export const find = (table, options = {}) => {
     columns = "*",
     joins = [],
     where = {},
+    groupBy,
     orderBy,
     limit,
     offset,
@@ -40,6 +41,13 @@ export const find = (table, options = {}) => {
       });
 
       sql += ` WHERE ${conditions.join(" AND ")}`;
+    }
+
+    /* =====================
+       GROUP BY
+    ===================== */
+    if (groupBy) {
+      sql += ` GROUP BY ${groupBy}`;
     }
 
     /* =====================
